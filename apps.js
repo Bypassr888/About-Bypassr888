@@ -3,10 +3,10 @@
 //  status: "Live" | "Beta" | "Coming Soon"
 // ====================================================
 const APPS = [
-  { name: "Bypassr Launcher", icon: "🚀", status: "Live",
-    desc: "A fast, lightweight launcher that gets you into everything you use in one keystroke.",
-    tags: ["Windows", "Productivity"] },
-  { name: "Bypassr Sync", icon: "🔄", status: "Live",
+  { name: "Haunt.IOS", icon: "👻", status: "Soon!",
+    desc: "A fast, lightweight Apple location Changer. It works for any app that also has your location, for example, Snapchat. NEEDS A COMPUTER AND A CABLE WITH APPLE DEVELOPER MODE ON!",
+    tags: ["Windows", "Apple"] },
+  { name: "Bypassr Sync", icon: "🔄", status: "Beta",
     desc: "Keep your files and settings identical across every device, automatically and securely.",
     tags: ["Cross-platform", "Cloud"] },
   { name: "Bypassr Notes", icon: "📝", status: "Beta",
