@@ -1,24 +1,20 @@
-// ====================================================
-//  EDIT THIS LIST to change the apps shown on the site.
-//  status: "Live" | "Beta" | "Coming Soon"
-// ====================================================
 const APPS = [
-  { name: "Haunt.IOS", icon: "👻", status: "Soon!",
+  { name: "Haunt.IOS", icon: "👻", status: "Soon!", url: "",
     desc: "A fast, lightweight Apple location Changer. It works for any app that also has your location, for example, Snapchat. NEEDS A COMPUTER AND A CABLE WITH APPLE DEVELOPER MODE ON!",
     tags: ["Windows", "Apple"] },
-  { name: "Mimic", icon: "⌨️", status: "Soon!",
+  { name: "Mimic", icon: "⌨️", status: "Soon!", url: "",
     desc: "a program that types for you but types like a human! it can make mistakes and fix them for a more real feel!",
     tags: ["Automatic", "Windows"] },
-  { name: "Bypassr Notes", icon: "📝", status: "Beta",
+  { name: "Bypassr Notes", icon: "📝", status: "Beta", url: "",
     desc: "Clean, distraction-free notes with instant search and quick capture.",
     tags: ["Web", "Mobile"] },
-  { name: "Bypassr Tasks", icon: "✅", status: "Beta",
+  { name: "Bypassr Tasks", icon: "✅", status: "Beta", url: "",
     desc: "A simple task manager that stays out of your way and keeps you moving.",
     tags: ["Web", "Productivity"] },
-  { name: "Bypassr Clips", icon: "✂️", status: "Coming Soon",
+  { name: "Bypassr Clips", icon: "✂️", status: "Coming Soon", url: "",
     desc: "Capture, trim, and share screen clips in seconds.",
     tags: ["Windows", "Media"] },
-  { name: "Bypassr Studio", icon: "🎨", status: "Coming Soon",
+  { name: "Bypassr Studio", icon: "🎨", status: "Coming Soon", url: "",
     desc: "A creative toolkit for building, editing, and publishing your projects.",
     tags: ["Desktop", "Creative"] },
 ];
@@ -26,8 +22,8 @@ const APPS = [
 function renderApps(targetId, limit) {
   const el = document.getElementById(targetId);
   if (!el) return;
-  el.innerHTML = APPS.slice(0, limit || APPS.length).map(a => `
-    <article class="card">
+  el.innerHTML = APPS.slice(0, limit || APPS.length).map(a => {
+    const inner = `
       <div class="icon">${a.icon}</div>
       <h3>${a.name}</h3>
       <p>${a.desc}</p>
@@ -35,5 +31,9 @@ function renderApps(targetId, limit) {
         <span class="tag ${a.status === "Live" ? "live" : ""}">${a.status}</span>
         ${a.tags.map(t => `<span class="tag">${t}</span>`).join("")}
       </div>
-    </article>`).join("");
+      <div class="visit">${a.url ? "Visit site <span>↗</span>" : "Site coming soon"}</div>`;
+    return a.url
+      ? `<a class="card card-link" href="${a.url}" target="_blank" rel="noopener noreferrer" aria-label="${a.name} (opens in a new tab)">${inner}</a>`
+      : `<article class="card">${inner}</article>`;
+  }).join("");
 }
