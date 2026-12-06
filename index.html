@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bypassr888 | Apps built to move you forward</title>
+  <meta name="description" content="Bypassr888 builds fast, simple apps. Explore everything we make.">
+  <meta name="theme-color" content="#0d0620">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand"><img src="logo.svg" alt="Bypassr888 logo"><span>Bypassr<b>888</b></span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="apps.html">Apps</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img class="hero-mark" src="logo.svg" alt="">
+        <span class="eyebrow">Welcome to Bypassr888</span>
+        <h1>Apps built to <span class="grad">move you forward.</span></h1>
+        <p>We design and ship fast, simple software that clears the obstacles between you and what you want to get done.</p>
+        <div class="hero-cta">
+          <a href="apps.html" class="btn btn-primary">Explore our apps →</a>
+          <a href="about.html" class="btn btn-ghost">About us</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container stats">
+        <div class="stat"><b id="appCount">6</b><span>Apps &amp; counting</span></div>
+        <div class="stat"><b>888</b><span>Our lucky number</span></div>
+        <div class="stat"><b>100%</b><span>Built in-house</span></div>
+        <div class="stat"><b>24/7</b><span>Always improving</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>What we make</h2>
+          <p>A growing collection of apps made by Bypassr888.</p>
+        </div>
+        <div class="grid" id="apps"></div>
+        <div style="text-align:center;margin-top:40px">
+          <a href="apps.html" class="btn btn-ghost">See all apps</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>Want to know who’s behind it?</h2>
+          <p>Learn about our story, our mission, and what drives us.</p>
+          <a href="about.html" class="btn btn-primary">Read our story</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand"><img src="logo.svg" alt=""><span>Bypassr<b>888</b></span></a>
+      <div class="footer-links">
+        <a href="index.html">Home</a><a href="apps.html">Apps</a><a href="about.html">About</a>
+      </div>
+      <small>© <span id="year"></span> Bypassr888. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="apps.js"></script>
+  <script>
+    renderApps("apps", 3);
+    document.getElementById("appCount").textContent = APPS.length;
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
