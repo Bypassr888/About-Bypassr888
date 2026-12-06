@@ -1,0 +1,39 @@
+// ====================================================
+//  EDIT THIS LIST to change the apps shown on the site.
+//  status: "Live" | "Beta" | "Coming Soon"
+// ====================================================
+const APPS = [
+  { name: "Bypassr Launcher", icon: "🚀", status: "Live",
+    desc: "A fast, lightweight launcher that gets you into everything you use in one keystroke.",
+    tags: ["Windows", "Productivity"] },
+  { name: "Bypassr Sync", icon: "🔄", status: "Live",
+    desc: "Keep your files and settings identical across every device, automatically and securely.",
+    tags: ["Cross-platform", "Cloud"] },
+  { name: "Bypassr Notes", icon: "📝", status: "Beta",
+    desc: "Clean, distraction-free notes with instant search and quick capture.",
+    tags: ["Web", "Mobile"] },
+  { name: "Bypassr Tasks", icon: "✅", status: "Beta",
+    desc: "A simple task manager that stays out of your way and keeps you moving.",
+    tags: ["Web", "Productivity"] },
+  { name: "Bypassr Clips", icon: "✂️", status: "Coming Soon",
+    desc: "Capture, trim, and share screen clips in seconds.",
+    tags: ["Windows", "Media"] },
+  { name: "Bypassr Studio", icon: "🎨", status: "Coming Soon",
+    desc: "A creative toolkit for building, editing, and publishing your projects.",
+    tags: ["Desktop", "Creative"] },
+];
+
+function renderApps(targetId, limit) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  el.innerHTML = APPS.slice(0, limit || APPS.length).map(a => `
+    <article class="card">
+      <div class="icon">${a.icon}</div>
+      <h3>${a.name}</h3>
+      <p>${a.desc}</p>
+      <div class="tags">
+        <span class="tag ${a.status === "Live" ? "live" : ""}">${a.status}</span>
+        ${a.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+      </div>
+    </article>`).join("");
+}
