@@ -1,5 +1,5 @@
 const APPS = [
-  { name: "Haunt.IOS", icon: "👻", status: "Soon!", url: "",
+  { name: "Haunt.IOS", icon: "👻", status: "Soon!", url: "bypassr888.github.io/Haunt.IOS/",
     desc: "A fast, lightweight Apple location Changer. It works for any app that also has your location, for example, Snapchat. NEEDS A COMPUTER AND A CABLE WITH APPLE DEVELOPER MODE ON!",
     tags: ["Windows", "Apple"] },
   { name: "Mimic", icon: "⌨️", status: "Soon!", url: "",
