@@ -1,3 +1,9 @@
+// ====================================================
+//  EDIT THIS LIST to change the apps shown on the site.
+//  status: "Live" | "Beta" | "Coming Soon" | "Soon!"
+//  url:    the website for that app (opens in a new tab).
+//          Leave as "" and the card shows "Site coming soon".
+// ====================================================
 const APPS = [
   { name: "Haunt.IOS", icon: "👻", status: "Soon!", url: "https://bypassr888.github.io/Haunt.IOS/",
     desc: "A fast, lightweight Apple location Changer. It works for any app that also has your location, for example, Snapchat. NEEDS A COMPUTER AND A CABLE WITH APPLE DEVELOPER MODE ON!",
