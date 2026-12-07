@@ -19,10 +19,20 @@ const APPS = [
     tags: ["Desktop", "Creative"] },
 ];
 
+// Makes sure a link goes to the real website.
+// "bypassr888.github.io/Haunt.IOS/" becomes "https://bypassr888.github.io/Haunt.IOS/"
+function fixUrl(url) {
+  url = (url || "").trim();
+  if (!url) return "";
+  if (/^(https?:)?\/\//i.test(url) || /^(mailto|tel):/i.test(url)) return url;
+  return "https://" + url;
+}
+
 function renderApps(targetId, limit) {
   const el = document.getElementById(targetId);
   if (!el) return;
   el.innerHTML = APPS.slice(0, limit || APPS.length).map(a => {
+    const link = fixUrl(a.url);
     const inner = `
       <div class="icon">${a.icon}</div>
       <h3>${a.name}</h3>
@@ -31,9 +41,9 @@ function renderApps(targetId, limit) {
         <span class="tag ${a.status === "Live" ? "live" : ""}">${a.status}</span>
         ${a.tags.map(t => `<span class="tag">${t}</span>`).join("")}
       </div>
-      <div class="visit">${a.url ? "Visit site <span>↗</span>" : "Site coming soon"}</div>`;
-    return a.url
-      ? `<a class="card card-link" href="${a.url}" target="_blank" rel="noopener noreferrer" aria-label="${a.name} (opens in a new tab)">${inner}</a>`
+      <div class="visit">${link ? "Visit site <span>↗</span>" : "Site coming soon"}</div>`;
+    return link
+      ? `<a class="card card-link" href="${link}" target="_blank" rel="noopener noreferrer" aria-label="${a.name} (opens in a new tab)">${inner}</a>`
       : `<article class="card">${inner}</article>`;
   }).join("");
 }
